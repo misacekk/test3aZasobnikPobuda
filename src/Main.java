@@ -1,3 +1,9 @@
+import java.awt.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.file.Path;
 import java.util.Scanner;
 
 public class Main {
@@ -61,6 +67,18 @@ public class Main {
                     System.out.println("------------------------------------");
                     break;
                 case 6:
+                    Path path = Path.of("data","cesty.txt");
+                    try{
+                        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+                        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+                        cesta.zobrazVsechnaMista();
+                        bw.write(path.toString());
+                        bw.write(cesta.top);
+                        bw.newLine();
+                        System.out.println("Data byla zapsána.");
+                    }catch(Exception e){
+                        e.printStackTrace();
+                    }
                     break;
                 case 0:
                     bezi = false;
